@@ -10,10 +10,86 @@ A simple Python CLI tool to extract test case details from TestRail.
 - Configurable output paths
 - Automatic pagination for large test case sets
 
-## Installation
+## Prerequisites
+
+- Python 3.7 or higher
+- TestRail account with API access
+- API key from TestRail (**My Settings** → **API Keys**)
+
+## Getting Started
+
+Follow these steps to set up and run the tool:
+
+### 1. Clone or Download the Repository
+
+```bash
+cd /path/to/TestRail-Test-Case-Extractor
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+# Create virtual environment
+python3 -m venv venv
+```
+
+### 3. Activate the Virtual Environment
+
+**On macOS/Linux:**
+```bash
+source venv/bin/activate
+```
+
+**On Windows:**
+```bash
+venv\Scripts\activate
+```
+
+You should see `(venv)` at the beginning of your terminal prompt.
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
+```
+
+### 5. Set Up TestRail Credentials
+
+Create a `.env` file from the example:
+
+```bash
+cp .env.example .env
+```
+
+Edit the `.env` file with your credentials:
+
+```
+TESTRAIL_URL=https://yourcompany.testrail.io
+TESTRAIL_USER=your-email@example.com
+TESTRAIL_API_KEY=your-api-key-here
+```
+
+### 6. Run the Tool
+
+**List available projects:**
+```bash
+python -m testrail_extractor.cli --list-projects
+```
+
+**Extract test cases from a project:**
+```bash
+python -m testrail_extractor.cli --project-id <PROJECT_ID>
+```
+
+**Try interactive mode (if terminal supports it):**
+```bash
+python -m testrail_extractor.cli
+```
+
+### 7. Deactivate Virtual Environment (when done)
+
+```bash
+deactivate
 ```
 
 ## Configuration
@@ -103,20 +179,35 @@ Both JSON and CSV files are created with timestamps:
 
 ## Quick Start Example
 
+Complete setup and run sequence:
+
 ```bash
-# 1. Install dependencies
+# Navigate to project directory
+cd /path/to/TestRail-Test-Case-Extractor
+
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 
-# 2. Set up credentials
+# Set up credentials
 cp .env.example .env
 # Edit .env with your TestRail URL, email, and API key
 
-# 3. Run the interactive extractor
-python -m testrail_extractor.cli
+# List available projects
+python -m testrail_extractor.cli --list-projects
 
-# 4. Use arrow keys to select project and sections
-# 5. Files will be saved to ./output/ directory
+# Extract test cases from a project (replace PROJECT_ID with actual ID)
+python -m testrail_extractor.cli --project-id PROJECT_ID
+
+# Files will be saved to ./output/ directory
+# When done, deactivate virtual environment
+deactivate
 ```
+
+For detailed explanations, see the [Getting Started](#getting-started) section above.
 
 ## Troubleshooting
 
